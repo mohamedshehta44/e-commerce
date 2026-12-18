@@ -6,7 +6,6 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 // Protected
 import ProtectedRouteUser from "./ProtectedRouteUser.jsx";
-import ProtectRouteAdmin from "./ProtectRouteAdmin.jsx";
 
 // LayOut
 import LayoutUser from "../layouts/LayoutUser";
@@ -18,7 +17,6 @@ const Home = lazy(() => import("../pages/Home"));
 const Category = lazy(() => import("../pages/Category.jsx"));
 const Carts = lazy(() => import("../pages/Carts.jsx"));
 const Favorites = lazy(() => import("../pages/Favorites.jsx"));
-const Dashboard = lazy(() => import("../pages/Dashboard.jsx"));
 const ProductsDetails = lazy(() => import("../pages/ProductDetails.jsx"));
 const Landing = lazy(() => import("../pages/Landing.jsx"));
 const NotFound = lazy(() => import("../pages/NotFound.jsx"));
@@ -102,20 +100,12 @@ export default function AppRoutes() {
             </ProtectedRouteUser>
           }
         />
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectRouteAdmin>
-              <Dashboard />
-            </ProtectRouteAdmin>
-          }
-        />
+
         <Route path="*" element={<NotFound />} />
       </Route>
       <Route path="/" element={<Navigate to="/landing" replace />} />
       <Route path="/landing" element={<Landing />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/register" element={<Register />} />
     </Routes>
   );
